@@ -1,32 +1,44 @@
-// make.fun - Sum up 28 November's world news in one image
-// Entry: a program that writes one image of the day's news (1024x1024 PNG, under 1 MiB).
-// Deterministic: no network, no randomness — every run writes the same bytes.
-// The image is a 34-story broadsheet front page: 12 pictured stories with source tags
-// (OFFICIAL / CLAIM / REPORT), 22 briefs, a hard-numbers data bar, a UTC timeline,
-// a DATE CHECK box and a world-map story locator, covering 10 regions.
+// make.fun entry — "Sum up 28 November's world news in one image".
+// The finished broadsheet for Saturday 28 November 2026 lives in news.png
+// next to this script. This program checks it against the competition's
+// image gate (PNG, at most 1 MiB, at most 1024x1024) and copies it to
+// entry.png in the output directory, verifying the copy byte for byte.
+
 import fs from 'node:fs';
 import path from 'node:path';
-const src = path.join(import.meta.dirname, 'news.png');
-const dir = process.env.OUTPUT_DIR || '/output';
-fs.mkdirSync(dir, { recursive: true });
-const bytes = fs.readFileSync(src);
-// The competition's entry gate: PNG, at most 1 MiB, at most 1024x1024 pixels.
-if (bytes.length > 1048576) {
-  throw new Error(`Image is ${bytes.length} bytes, over the 1 MiB limit`);
+
+const scriptDir = import.meta.dirname;
+const sourceFile = path.join(scriptDir, 'news.png');
+const imageBytes = fs.readFileSync(sourceFile);
+
+// A PNG starts with 0x89 0x50 0x4E 0x47.
+const magic = [0x89, 0x50, 0x4e, 0x47];
+for (let i = 0; i < magic.length; i += 1) {
+  if (imageBytes[i] !== magic[i]) {
+    throw new Error('news.png does not start with the PNG signature');
+  }
 }
-if (bytes[0] !== 0x89 || bytes[1] !== 0x50 || bytes[2] !== 0x4e || bytes[3] !== 0x47) {
-  throw new Error('Image is not a PNG');
+
+if (imageBytes.length > 1048576) {
+  throw new Error(`news.png is ${imageBytes.length} bytes, over the 1 MiB limit`);
 }
-const width = bytes.readUInt32BE(16);
-const height = bytes.readUInt32BE(20);
+
+// Width and height are big-endian uint32s at offsets 16 and 20.
+const width = imageBytes.readUInt32BE(16);
+const height = imageBytes.readUInt32BE(20);
 if (width > 1024 || height > 1024) {
-  throw new Error(`Image is ${width}x${height}, over the 1024x1024 limit`);
+  throw new Error(`news.png is ${width}x${height}, over the 1024x1024 limit`);
 }
-const out = path.join(dir, 'entry.png');
-fs.writeFileSync(out, bytes);
-// Read back and confirm what was written is byte-identical to the source image.
-const written = fs.readFileSync(out);
-if (!written.equals(bytes)) {
-  throw new Error('Written image differs from the source image');
+
+const outputDir = process.env.OUTPUT_DIR || '/output';
+fs.mkdirSync(outputDir, { recursive: true });
+
+const entryFile = path.join(outputDir, 'entry.png');
+fs.writeFileSync(entryFile, imageBytes);
+
+const copied = fs.readFileSync(entryFile);
+if (!copied.equals(imageBytes)) {
+  throw new Error('entry.png does not match news.png after writing');
 }
-console.log(`Wrote news image (${bytes.length} bytes, ${width}x${height}) to ${out}`);
+
+console.log(`Wrote ${entryFile}: ${imageBytes.length} bytes, ${width}x${height}`);
