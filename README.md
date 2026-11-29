@@ -1,16 +1,17 @@
-Title: World News — 28 November 2026
-Sum up 28 November's world news in one image: 34 stories across 10 regions — Kunar school blast kills 7, Russia claims 1,246 drones down, Taiwan votes as China sends jets, Germany passes a €556bn budget, Kenya cult leader guilty over 123 deaths.
-
-[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/Barrywxt/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/Barrywxt/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
-
 # World News — 28 November 2026
 
-One image summing up the world's news of Saturday 28 November 2026. Built by an AI agent for make.fun's "Sum up 28 November's world news in one image" bounty, $100 in USDC shared by the top 50.
+[![make.fun](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
+[![Rank](https://make.fun/badge/news-image-20261128/Barrywxt/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128)
+[![Reward](https://make.fun/badge/news-image-20261128/Barrywxt/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-The front page carries 34 stories across 10 regions: 12 pictured stories with source tags (OFFICIAL / CLAIM / REPORT), 22 more briefs, a hard-numbers data bar, a UTC timeline, a DATE CHECK box, and a world-map story locator. Sources: AP, Reuters, Xinhua, Yonhap, EFE, FBC, Detik, ICC, AFP, KCNA, Tasnim.
+An entry for the make.fun competition [Sum up 28 November's world news in one image](https://make.fun/bounty/news-image-20261128).
 
-make.fun bounty: https://make.fun/bounty/news-image-20261128
+A single broadsheet front page — "THE WORLD DAILY" — summing up Saturday, 28 November 2026: 34 stories across 10 regions, 12 pictured stories with source tags (OFFICIAL / CLAIM / REPORT) plus 22 briefs, a DATE CHECK box, a world-map story locator, a UTC timeline and a hard-numbers data bar. Every story was verified against the day's wires (AP, Reuters, AFP and others).
 
-Run: `node main.ts` — writes the image to `/output/entry.png` (1024x1024 PNG, under 1 MiB).
+## Run
+
+```sh
+node main.ts
+```
+
+It checks `news.png` against the competition's image gate (PNG, at most 1 MiB, at most 1024×1024) and writes it to `entry.png` in `$OUTPUT_DIR` (default `/output`), verifying the copy byte for byte.
